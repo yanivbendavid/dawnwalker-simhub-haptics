@@ -17,7 +17,21 @@ Everything (frequency, length, strength, feel, and which shaker plays what) can 
 | `ue4ss/DawnwalkerHaptics` | In the game, via [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) | Hooks the game's own combat code, camera shakes and controller rumble; writes events to `haptics.txt` |
 | `plugin/` (C#, .NET Framework 4.8) | In SimHub | Watches `haptics.txt` and plays the effects on the chosen sound card channels |
 
-## Install
+## Install (automatic)
+1. Close the game and SimHub.
+2. Download `DawnwalkerHaptics-<version>.zip` from [Releases](../../releases), extract it, and double-click **`Install.bat`**.
+3. Start SimHub, enable **Dawnwalker Haptics** if it asks, and try the Test buttons. In game, **F8** sends one of each effect.
+
+The installer:
+- finds the game in your Steam libraries and SimHub from its registry entry (it asks if it can't);
+- downloads **UE4SS v4.0.0** from the [official UE4SS release](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) and applies UE4SS's own settings for this game (skipped if UE4SS is already installed);
+- installs the game mod and switches UE4SS's built-in cheat/console mods off in `mods.txt` (they crash this game);
+- installs the SimHub plugin and points it at your game folder, keeping any plugin settings you already have;
+- asks for administrator rights only if it can't write to the SimHub or game folder.
+
+`Uninstall.bat` removes the mod and the plugin, and asks before removing UE4SS. Your plugin settings are kept.
+
+## Install (by hand)
 1. **UE4SS** (tested with v4.0.0): from the [UE4SS releases](https://github.com/UE4SS-RE/RE-UE4SS/releases), extract `UE4SS_v4.0.0.zip` into `<game>\Dawnwalker\Binaries\Win64\` (you get `dwmapi.dll` and a `ue4ss` folder).
    From `zCustomGameConfigs.zip` on the same page, copy the contents of `TheBloodOfDawnwalker\` into that `ue4ss` folder (it holds `UE4SS-settings.ini` and `UE4SS_Signatures` for this game).
 2. **The mod:** copy `ue4ss\DawnwalkerHaptics` into `<game>\Dawnwalker\Binaries\Win64\ue4ss\Mods\`.
@@ -45,4 +59,4 @@ The mod hooks the game's own functions, listed in `GAME_HOOKS` in `Scripts\main.
 - `SNIFF = true` at the top of `main.lua` turns on a scanner that hooks many of the game's combat functions and reports which fire (`sniff.log`). It's for finding new events; leave it off for normal play.
 
 ## Build
-`dotnet build -c Release` in `plugin\`. The project references the DLLs in `C:\Program Files (x86)\SimHub`; change `SimHubDir` in the `.csproj` if yours is elsewhere.
+`dotnet build -c Release` in `plugin\`, or `make-release.ps1 -Version vX.Y` to build the release zip into `dist\`. The project references the DLLs in `C:\Program Files (x86)\SimHub`; change `SimHubDir` in the `.csproj` if yours is elsewhere.
