@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+# written by the mod while the game runs
+ue4ss/DawnwalkerHaptics/*.log
+ue4ss/DawnwalkerHaptics/haptics.txt
